@@ -4,7 +4,7 @@
 export type Method = 'air' | 'sea';
 
 export const CHINA_WAREHOUSE = {
-  address: '广东省佛山市南区里水镇洲村工业区一横路15号之三A',
+  address: '广东省佛山市南海区里水镇洲村工业区一横路15号之三A',
   contact: '杨生',
   phone: '19700263771',
   navigation: '明都LOFT青年社区',
