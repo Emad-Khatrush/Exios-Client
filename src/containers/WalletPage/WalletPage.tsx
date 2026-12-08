@@ -30,6 +30,7 @@ const KIND_ICONS: Record<MovementKind, ReactNode> = {
   debt: <FileClock size={18} />,
   debtPayment: <BadgeCheck size={18} />,
   writeOff: <Scale size={18} />,
+  walletDebtPayment: <BadgeCheck size={18} />,
 };
 // Movements read from the server at a time (2026-11-24: not the whole history at once)
 const PAGE = 30;
@@ -292,14 +293,14 @@ const WalletPage = () => {
               <ul className="wl-list">
                 {month.items.map((row) => (
                   <li key={row.id} className="wl-row">
-                    <span className={`wl-row__icon ${row.kind === 'debt' ? 'is-owed' : row.direction === 'in' ? 'is-in' : 'is-out'}`} aria-hidden>{KIND_ICONS[row.kind] || <ArrowUpRight size={18} />}</span>
+                    <span className={`wl-row__icon ${row.kind === 'debt' ? 'is-owed' : row.direction === 'out' ? 'is-out' : 'is-in'}`} aria-hidden>{KIND_ICONS[row.kind] || <ArrowUpRight size={18} />}</span>
                     <div className="wl-row__main">
                       <b>{KIND_NAMES[row.kind] || 'حركة'}</b>
                       {row.description && <p className="wl-row__desc" dir="auto">{row.description}</p>}
                       <small><bdi dir="ltr">{dateText(row.at)} {timeText(row.at)}</bdi></small>
                     </div>
                     <div className="wl-row__side">
-                      <b className={row.kind === 'debt' ? 'is-owed' : row.direction === 'in' ? 'is-in' : ''}><Money value={row.amount} currency={currency} sign={row.direction === 'out' ? 'out' : 'in'} /></b>
+                      <b className={row.kind === 'debt' ? 'is-owed' : row.direction === 'in' ? 'is-in' : row.direction === 'none' ? 'is-settled' : ''}><Money value={row.amount} currency={currency} sign={row.direction === 'none' ? 'auto' : row.direction === 'out' ? 'out' : 'in'} /></b>
                       <small className={row.balance < 0 ? 'is-neg' : ''}>الرصيد <Money value={row.balance} currency={currency} /></small>
                     </div>
                   </li>

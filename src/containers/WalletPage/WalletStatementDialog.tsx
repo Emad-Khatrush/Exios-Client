@@ -5,7 +5,7 @@ import { useReactToPrint } from 'react-to-print';
 import api from '../../api';
 import { User } from '../../models';
 import { WalletCurrency, WalletMovement } from './walletTypes';
-import { amountText, dayKey } from './walletFormat';
+import { amountText, creditOf, dayKey, debitOf, effectOf } from './walletFormat';
 import logo from '../../../public/images/exios-logo.png';
 import './statement.scss';
 
@@ -32,7 +32,6 @@ const dateText = (value?: string | Date) => {
 };
 // A balance with its sign: below zero is what the customer owes
 const balanceText = (value: number) => `${value < 0 ? '-' : ''}${amountText(value)}`;
-const signedOf = (row: WalletMovement) => (row.direction === 'out' ? -1 : 1) * row.amount;
 const round2 = (value: number) => Math.round(value * 100) / 100;
 const fileName = (text: string) => text.replace(/[\\/:*?"<>|]+/g, '-').trim();
 
@@ -40,13 +39,13 @@ const fileName = (text: string) => text.replace(/[\\/:*?"<>|]+/g, '-').trim();
 const dayStart = (day: string) => { const [y, m, d] = day.split('-').map(Number); return new Date(y, m - 1, d).toISOString(); };
 const dayEnd = (day: string) => { const [y, m, d] = day.split('-').map(Number); return new Date(y, m - 1, d, 23, 59, 59, 999).toISOString(); };
 function snapshotOf(rows: WalletMovement[], emptyOpening: number) {
-  const opening = rows.length ? round2(rows[0].balance - signedOf(rows[0])) : emptyOpening;
+  const opening = rows.length ? round2(rows[0].balance - effectOf(rows[0])) : emptyOpening;
   return {
     rows,
     opening,
     closing: rows.length ? rows[rows.length - 1].balance : opening,
-    incoming: round2(rows.filter((r) => r.direction === 'in').reduce((sum, r) => sum + r.amount, 0)),
-    outgoing: round2(rows.filter((r) => r.direction === 'out').reduce((sum, r) => sum + r.amount, 0)),
+    incoming: round2(rows.reduce((sum, r) => sum + creditOf(r), 0)),
+    outgoing: round2(rows.reduce((sum, r) => sum + debitOf(r), 0)),
   };
 }
 
@@ -85,7 +84,7 @@ const WalletStatementDialog = ({ open, onClose, account, currency }: Props) => {
       .then((res: any) => {
         if (id !== request.current) return;
         const rows: WalletMovement[] = Array.isArray(res?.data?.rows) ? res.data.rows : [];
-        const opening = typeof res?.data?.opening === 'number' ? res.data.opening : rows.length ? round2(rows[0].balance - signedOf(rows[0])) : 0;
+        const opening = typeof res?.data?.opening === 'number' ? res.data.opening : rows.length ? round2(rows[0].balance - effectOf(rows[0])) : 0;
         setPeriod({ rows, opening });
       })
       .catch(() => { if (id === request.current) setLoadFailed(true); });
@@ -124,7 +123,7 @@ const WalletStatementDialog = ({ open, onClose, account, currency }: Props) => {
         ['الرصيد', snap.closing], [],
         ['التاريخ', 'البيان', 'مدين', 'دائن', 'الرصيد'],
         ['', 'الرصيد قبل أول حركة في هذا الكشف', 0, 0, snap.opening],
-        ...snap.rows.map((row) => [dateText(row.at), row.description, row.direction === 'out' ? row.amount : 0, row.direction === 'out' ? 0 : row.amount, row.balance]),
+        ...snap.rows.map((row) => [dateText(row.at), row.description, debitOf(row), creditOf(row), row.balance]),
       ]);
       sheet['!cols'] = [{ wch: 14 }, { wch: 60 }, { wch: 18 }, { wch: 18 }, { wch: 20 }];
       const book = XLSX.utils.book_new();
@@ -200,8 +199,8 @@ const WalletStatementDialog = ({ open, onClose, account, currency }: Props) => {
                   <tr key={row.id}>
                     <td><bdi>{dateText(row.at)}</bdi></td>
                     <td className="statement-paper__description"><p dir="auto">{row.description}</p></td>
-                    <td><bdi>{row.direction === 'out' ? amountText(row.amount) : '—'}</bdi></td>
-                    <td><bdi>{row.direction === 'out' ? '—' : amountText(row.amount)}</bdi></td>
+                    <td><bdi>{debitOf(row) ? amountText(debitOf(row)) : '—'}</bdi></td>
+                    <td><bdi>{creditOf(row) ? amountText(creditOf(row)) : '—'}</bdi></td>
                     <td className={row.balance < 0 ? 'is-owed' : undefined}><bdi>{balanceText(row.balance)}</bdi></td>
                   </tr>
                 ))}

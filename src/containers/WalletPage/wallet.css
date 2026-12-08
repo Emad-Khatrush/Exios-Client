@@ -80,6 +80,8 @@
 .wl-row__side b { font-size: 1.02rem; font-weight: 800; color: #18181b; }
 .wl-row__side b.is-in { color: #15803d; }
 .wl-row__side b.is-owed { color: #b91c1c; }
+/* A debt paid from the wallet: no sign, the balance stays as it was */
+.wl-row__side b.is-settled { color: #52525b; }
 .wl-row__side small { color: #71717a; font-size: 0.78rem; }
 /* The balance after a line, when the customer owes (the statement's balance is the net) */
 .wl-row__side small.is-neg { color: #b91c1c; font-weight: 700; }

@@ -18,8 +18,9 @@ export type WalletSummary = {
 // The wallet's own movements, and the debts of the currency (an invoice left on credit, a payment
 // on it, a remainder closed by hand): the statement's balance is the net, below zero when owed
 export type MovementKind = 'deposit' | 'withdrawal' | 'payment' | 'refund' | 'compensation' | 'cancellation' | 'exchange'
-  | 'debt' | 'debtPayment' | 'writeOff';
+  | 'debt' | 'debtPayment' | 'writeOff' | 'walletDebtPayment';
 export type WalletMovement = {
-  id: string, at: string, description: string, amount: number, direction: 'in' | 'out', kind: MovementKind, balance: number,
+  // 'none': a debt paid from the wallet (owner 2026-12-02), one line that leaves the balance as it was
+  id: string, at: string, description: string, amount: number, direction: 'in' | 'out' | 'none', kind: MovementKind, balance: number,
 };
 export type WalletStatement = { currency: WalletCurrency, rows: WalletMovement[] };
