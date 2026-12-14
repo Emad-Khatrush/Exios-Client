@@ -678,7 +678,7 @@ const LandingPage = () => {
               </li>
             ))}
           </ul>
-          <p className="text-sm text-zinc-500">© {new Date().getFullYear()} Exios</p>
+          <p dir="ltr" className="text-sm text-zinc-500">© {new Date().getFullYear()} Exios İç ve Dış Ticaret Limited Şirketi</p>
         </div>
       </footer>
 
