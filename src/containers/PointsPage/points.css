@@ -102,6 +102,7 @@
 .pt-pending__row .pt-pts { font-size: 0.98rem; }
 .pt-state { flex: none; padding: 2px 9px; border-radius: 999px; background: #f4f4f5; color: #52525b; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
 .pt-state.is-delivery { background: #eff6ff; color: #1e40af; }
+.pt-state.is-purchase { background: #f5f3ff; color: #5b21b6; }
 .pt-state.is-processing { background: #dcfce7; color: #14532d; }
 
 /* History: months (name, then what the month gained and spent), each a list of one-line movements */

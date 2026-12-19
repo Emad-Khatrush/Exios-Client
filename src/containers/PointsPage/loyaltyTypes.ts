@@ -8,7 +8,7 @@ export type LoyaltyPromotion = {
 // The offer an earned or pending row was multiplied by, when it decided the multiplier
 export type PromotionTag = { id: string, name: string, multiplierPct: number };
 export type LoyaltyKind = 'earn' | 'add' | 'restore' | 'redeem' | 'deduct' | 'expire' | 'revoke';
-export type LoyaltyPending = { orderId: string, orderNumber: string, arKey: string, points: number, waitingFor: 'payment' | 'delivery' | 'processing', promotion?: PromotionTag };
+export type LoyaltyPending = { orderId: string, orderNumber: string, arKey: string, points: number, waitingFor: 'payment' | 'purchase' | 'delivery' | 'processing', promotion?: PromotionTag };
 // Where an addition (or what a take-back or expiry took) came from, sent by the server
 export type LoyaltySource = 'invite' | 'invite-welcome' | 'invite-step' | 'signup' | 'level' | 'rating' | 'staff' | 'reearn' | 'moved' | 'clawback' | null;
 export type LoyaltyHistoryRow = { id?: string, kind: LoyaltyKind, points: number, orderId?: string, orderNumber?: string, reason?: string, source?: LoyaltySource, createdAt: string, month?: string, expiresAt?: string, balanceAfter: number, promotion?: PromotionTag };

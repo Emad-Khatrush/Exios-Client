@@ -111,9 +111,9 @@ const RATE_ROWS = {
 } as const;
 const perTwentyText = (n: number) => `${Number(n.toFixed(2))} نقطة لكل 20$`;
 
-const WAITING = { payment: 'بانتظار الدفع', delivery: 'بانتظار التسليم', processing: 'تُضاف خلال ساعة' };
+const WAITING = { payment: 'بانتظار الدفع', purchase: 'بعد الشراء', delivery: 'بانتظار التسليم', processing: 'تُضاف خلال ساعة' };
 type PendingFilter = 'all' | LoyaltyPending['waitingFor'];
-const PENDING_FILTERS: PendingFilter[] = ['all', 'payment', 'delivery', 'processing'];
+const PENDING_FILTERS: PendingFilter[] = ['all', 'payment', 'purchase', 'delivery', 'processing'];
 const PENDING_FIRST = 5;
 
 // "طلبية"، "طلبيتان"، "3 طلبيات"، "11 طلبية"
